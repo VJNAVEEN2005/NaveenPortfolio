@@ -48,21 +48,21 @@ const MyWorks = () => {
   });
 
   return (
-    <section id="scroll-MyWorks" className=" h-screen bg-[#1A1A1A]">
+    <section id="scroll-MyWorks" className=" h-screen bg-[#1A1A1A] md:pt-24 md:pb-6">
       <div className=" flex flex-col items-center justify-center h-full">
         <div
           id="scroll-ball-MyWorks"
           className="absolute w-5 h-5 rounded-full border-2 border-[#FF7F50]"
         ></div>
-        <div className="z-10 flex flex-col justify-evenly h-full mx-10">
+        <div className="z-10 flex flex-col justify-evenly md:justify-start md:gap-6 h-full mx-10 w-[calc(100%-5rem)] max-w-7xl">
           <div className=" flex gap-2">
-            <h1 className=" text-white text-6xl font-bold">My</h1>
-            <h1 className=" text-[#FF7F50] text-6xl font-bold">Works</h1>
+            <h1 className=" text-white text-5xl xl:text-6xl font-bold">My</h1>
+            <h1 className=" text-[#FF7F50] text-5xl xl:text-6xl font-bold">Works</h1>
           </div>
-          <div className=" p-2 border-2 border-[#FF7F50] rounded-3xl">
+          <div className=" p-2 border-2 border-[#FF7F50] rounded-3xl md:flex-1 md:min-h-0">
             <div
               id="MyWorksDisplay"
-              className=" flex flex-col  overflow-y-scroll h-[70vh]"
+              className=" flex flex-col  overflow-y-scroll h-[70vh] md:h-full"
             >
               {projectsData.map((project, index) => {
                 return (
@@ -74,6 +74,8 @@ const MyWorks = () => {
                     link={project.link || null}
                     github={project.github || null}
                     phone={project.phone || false}
+                    date={project.date}
+                    role={project.role}
                     key={index}
                   />
                 );
@@ -96,6 +98,8 @@ const MyWorksDisplay = ({
   link,
   github,
   phone,
+  date,
+  role,
   key,
 }) => {
   const [cursorText, setCursorText] = useState(""); // Text inside the cursor
@@ -141,7 +145,7 @@ const MyWorksDisplay = ({
               window.open(link);
             }
           }}
-          className=" md:w-[40vw] md:h-96 h-52 relative justify-center flex bg-[#FF7F50] overflow-hidden rounded-3xl"
+          className=" md:w-full md:h-72 xl:h-96 h-52 relative justify-center flex bg-[#FF7F50] overflow-hidden rounded-3xl"
         >
           <img
             className={`   rounded-2xl  border-2 border-[white] -rotate-[5deg] ${phone ? " " : "absolute right-0 bottom-[10%] scale-110"}`}
@@ -151,9 +155,14 @@ const MyWorksDisplay = ({
         </motion.div>
       </div>
       <div className=" flex flex-col justify-evenly">
-        <h3 className=" text-3xl text-[#FF7F50] font-bold">{title}</h3>
-        <p className=" text-white text-lg">{description}</p>
-        <div className=" md:flex gap-2 not-md:mt-2">
+        <div>
+          <h3 className=" text-2xl xl:text-3xl text-[#FF7F50] font-bold">{title}</h3>
+          <p className=" text-gray-400 text-sm font-semibold mt-1">
+            {[role, date].filter(Boolean).join(" · ")}
+          </p>
+        </div>
+        <p className=" text-white xl:text-lg">{description}</p>
+        <div className=" md:flex md:flex-wrap gap-2 not-md:mt-2">
           {techStack.map((item, index) => {
             return (
               <div

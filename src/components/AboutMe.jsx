@@ -40,7 +40,7 @@ const AboutMe = () => {
       overflow: "hidden",
     });
     timeline.to("#scroll-ball-about", {
-      scale: 160,
+      scale: 250,
       duration: 6,
     });
     timeline.to("#show-about", {
@@ -61,124 +61,118 @@ const AboutMe = () => {
   }, []);
 
   return (
-    <section className=" min-h-screen flex justify-center items-center">
+    <section className=" min-h-screen flex justify-center items-center md:pt-22 md:pb-4">
       <div
         id="scroll-box-about"
-        className=" w-[90%] h-[90vh] rounded-3xl bg-[#1A1A1A] "
+        className=" relative w-[90%] min-h-[85vh] md:min-h-[75vh] rounded-3xl bg-[#1A1A1A] flex"
       >
-        <div id="scroll-ball-about" className=" w-5 h-5 bg-[#FF7F50] "></div>
+        <div id="scroll-ball-about" className=" absolute top-0 left-0 w-5 h-5 bg-[#FF7F50] "></div>
         <div
           id="show-about"
-          className="absolute hidden w-[90%] h-[80vh]  justify-center items-center"
+          className="relative z-10 hidden w-full justify-center items-center md:py-5 xl:py-8 py-4"
         >
           <div className=" md:flex hidden">
-            <div id="scroll-content-about" className="mx-10">
+            <div id="scroll-content-about" className="mx-10 max-w-6xl">
               <div className=" flex gap-2">
-                <h1 className=" text-white md:text-6xl font-bold">About</h1>
-                <h1 className=" text-[#ff4400] md:text-6xl font-bold">Me</h1>
+                <h1 className=" text-white md:text-5xl xl:text-6xl font-bold">About</h1>
+                <h1 className=" text-[#ff4400] md:text-5xl xl:text-6xl font-bold">Me</h1>
               </div>
-              <p className=" text-white md:text-2xl text-sm font-semibold mt-5">
-                Hi! I'm Naveen VJ, a passionate web developer dedicated to
-                creating beautiful and functional digital experiences. With a
-                keen eye for design and a love for clean code, I transform ideas
-                into reality.
+              <p className=" text-white md:text-lg xl:text-2xl text-sm font-semibold mt-3 xl:mt-5">
+                Hi! I'm Naveen VJ, an EEE student who builds software. I work on
+                full-stack and AI-powered projects with React, Node.js, Python
+                and FastAPI, and I like shipping things people actually use.
               </p>
               <motion.div
                 whileHover={{ scale: 1.01, transition: { duration: 0.1 } }}
-                className=" mt-5 border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl"
+                className=" mt-4 xl:mt-5 border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl"
               >
-                <h4 className=" text-[#ff4400] md:text-4xl font-bold">
+                <h4 className=" text-[#ff4400] md:text-2xl xl:text-4xl font-bold">
                   My Journey
                 </h4>
-                <p className=" text-white md:text-xl text-sm font-semibold mt-5">
-                  My journey in web development started with curiosity and has
-                  evolved into a professional pursuit of excellence. I
-                  continuously strive to stay updated with the latest
-                  technologies and best practices in the field.
+                <p className=" text-white md:text-base xl:text-xl text-sm font-semibold mt-3 xl:mt-5">
+                  I started with a CGPA calculator for my classmates and kept
+                  building: an NPM component library, an AI PDF Q&amp;A app, the
+                  official AIC-PECF website, the Pondy Food World store and the
+                  Poles game app.
                 </p>
               </motion.div>
-              <div className=" grid md:grid-cols-2 gap-5 mt-5">
+              <div className=" grid md:grid-cols-2 gap-5 mt-4 xl:mt-5">
                 <motion.div
                   whileHover={{ scale: 1.01, transition: { duration: 0.1 } }}
                   className=" border-2 p-3 border-[#ff4400] cursor-pointer  shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl"
                 >
-                  <h4 className=" text-[#ff4400] md:text-4xl font-bold">
+                  <h4 className=" text-[#ff4400] md:text-2xl xl:text-4xl font-bold">
                     Education
                   </h4>
-                  <p className=" text-white font-semibold text-sm mt-5">
-                    Currently pursuing B.Tech in Electrical and Electronics
-                    Engineering (EEE) at Puducherry Technological University.
-                    Alongside your studies, you are actively developing your
-                    skills in software development, working on various projects,
-                    and gaining experience in programming languages like C, C++,
-                    Java, Pyhton and React.
+                  <p className=" text-white font-semibold text-sm xl:text-base mt-3 xl:mt-5">
+                    B.Tech in Electrical and Electronics Engineering with a CSE
+                    Minor at Puducherry Technological University (2022 - 2026),
+                    CGPA 9.01. Alongside my degree, I learned C, C++, Python,
+                    JavaScript and React by building real projects.
                   </p>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.01, transition: { duration: 0.1 } }}
                   className=" border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl"
                 >
-                  <h4 className=" text-[#ff4400] md:text-4xl  font-bold">
+                  <h4 className=" text-[#ff4400] md:text-2xl xl:text-4xl font-bold">
                     Experience
                   </h4>
-                  <p className=" text-white font-semibold text-sm mt-5">
-                    Experience in software development, working on projects like
-                    a portfolio website, Chrome extension, ATM console app, and
-                    Flutter-based task manager. You also completed a Python
-                    diploma, an NPTEL IoT course, and a 100-day C++ coding
-                    challenge to improve problem-solving skills.
-                  </p>
+                  <ul className=" text-white font-semibold text-sm xl:text-base mt-3 xl:mt-5 list-disc list-inside flex flex-col gap-1 xl:gap-2">
+                    <li>
+                      <span className=" text-[#ff4400]">ATAL Website Development, aicpecf.org</span>{" "}
+                      (Feb 2025 - Jun 2025): led the team building a full-stack
+                      MERN web app with Express APIs, Redux, MongoDB, and
+                      role-based login.
+                    </li>
+                    <li>
+                      <span className=" text-[#ff4400]">Web Development Intern, ExamPad</span>{" "}
+                      (Mar 2025 - Jul 2025): built front-end features with
+                      React, Material UI, Redux and Axios in a cross-functional
+                      team.
+                    </li>
+                  </ul>
                 </motion.div>
               </div>
             </div>
           </div>
 
           <div className=" flex md:hidden h-full">
-            <div id="scroll-content-about" className="mx-2 w-[85vw] h-[85vh] flex flex-col justify-evenly">
+            <div id="scroll-content-about" className="mx-2 w-[85vw] min-h-[85vh] flex flex-col justify-evenly">
               <div className=" flex gap-2 text-3xl mx-2">
                 <h1 className=" text-white md:text-6xl font-bold">About</h1>
                 <h1 className=" text-[#ff4400] md:text-6xl font-bold">Me</h1>
               </div>
               <p className=" text-white text-sm font-semibold mt-2 mx-2">
-                Hi! I'm Naveen VJ, a passionate web developer dedicated to
-                creating beautiful and functional digital experiences. With a
-                keen eye for design and a love for clean code, I transform ideas
-                into reality.
+                Hi! I'm Naveen VJ, an EEE student who builds software. I work on
+                full-stack and AI-powered projects with React, Node.js, Python
+                and FastAPI, and I like shipping things people actually use.
               </p>
               <div className="mt-2 border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl">
                 <h2 className=" text-xl font-bold text-[#ff4400]">
                   My Journey
                 </h2>
                 <p className=" text-sm font-semibold text-white mt-2">
-                  My journey in web development started with curiosity and has
-                  evolved into a professional pursuit of excellence. I
-                  continuously strive to stay updated with the latest
-                  technologies and best practices in the field.
+                  I started with a CGPA calculator for my classmates and kept
+                  building: an NPM component library, an AI PDF Q&amp;A app, the
+                  official AIC-PECF website, the Pondy Food World store and the
+                  Poles game app.
                 </p>
               </div>
               <div className=" grid gap-2 mt-2 text-white grid-cols-2 ">
                 <div className="border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl">
                   <h2 className=" text-xl font-bold text-[#ff4400]">Education</h2>
                   <ul className=" list-disc list-inside text-sm">
-                    <li>
-                      B.Tech in EEE at Puducherry Technological University.
-                    </li>
-                    <li>Learning software development alongside studies.</li>
-                    <li>Skilled in C, C++, Java, Python, and React.</li>
+                    <li>B.Tech EEE + CSE Minor, PTU (2022 - 2026).</li>
+                    <li>CGPA 9.01.</li>
+                    <li>C, C++, Python, JavaScript, React.</li>
                   </ul>
                 </div>
                 <div className="border-2 p-3 border-[#ff4400] cursor-pointer shadow-xl shadow-[#ff4400] bg-orange-300 rounded-xl">
                   <h2 className=" text-xl font-bold text-[#ff4400]">Experience</h2>
                   <ul className=" list-disc list-inside text-sm">
-                    <li>
-                      Built a portfolio website, Chrome extension, and ATM
-                      console app.
-                    </li>
-                    <li>Developed a Flutter task manager.</li>
-                    <li>
-                      Completed Python diploma, NPTEL IoT course, and 100-day
-                      C++ challenge.
-                    </li>
+                    <li>Team lead, ATAL website, aicpecf.org (Feb - Jun 2025).</li>
+                    <li>Web Dev Intern, ExamPad (Mar - Jul 2025).</li>
                   </ul>
                 </div>
               </div>

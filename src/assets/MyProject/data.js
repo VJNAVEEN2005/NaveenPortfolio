@@ -6,6 +6,7 @@ import folioflow from './images/folioflow.png';
 import ainotes from './images/ainotes.png';
 import prepslab from './images/prepslab.png';
 import tradingbot from './images/tradingbot.png';
+import pondyfoodworld from './images/pondyfoodworld.jpg';
 
 export const projectsData = [
     {
@@ -15,6 +16,8 @@ export const projectsData = [
         techStack: ["ReactJs", "Tailwind CSS", "AI", "HuggingFace"],
         link: "https://naveenvj-trading-bot.hf.space/dashboard",
         github: "https://github.com/VJNAVEEN2005/Trading-Bot",
+        date: "Dec 2025",
+        role: "Personal project",
     },
     {
         title: "PrepSlab",
@@ -23,14 +26,8 @@ export const projectsData = [
         techStack: ["ReactJs", "Tailwind CSS", "AI", "GSAP"],
         link: "https://prepslab.netlify.app/",
         github: "https://github.com/VJNAVEEN2005/PrepSlab",
-    },
-    {
-        title: "AI Notes App",
-        description: "An AI-powered notes application that allows users to upload PDFs and interact with them through a chat interface, leveraging modern web technologies.",
-        image: ainotes,
-        techStack: ["ReactJs", "Tailwind CSS", "AI", "Netlify"],
-        link: "https://webaskmypdf.netlify.app/",
-        github: "https://github.com/VJNAVEEN2005/Web-AI-Notes-App",
+        date: "Dec 2025",
+        role: "Personal project",
     },
     {
         title: "FolioFlow",
@@ -39,6 +36,37 @@ export const projectsData = [
         techStack: ["ReactJs", "Tailwind CSS", "Framer Motion", "GSAP"],
         link: "https://folioflow.netlify.app/",
         github: "https://github.com/VJNAVEEN2005/Profileforge-Web",
+        date: "Jan 2026",
+        role: "Personal project",
+    },
+    {
+        title: "AI Notes App",
+        description: "An AI-powered notes application that allows users to upload PDFs and interact with them through a chat interface, leveraging modern web technologies.",
+        image: ainotes,
+        techStack: ["ReactJs", "Tailwind CSS", "AI", "Netlify"],
+        link: "https://webaskmypdf.netlify.app/",
+        github: "https://github.com/VJNAVEEN2005/Web-AI-Notes-App",
+        date: "Dec 2025",
+        role: "Personal project",
+    },
+    {
+        title: "Pondy Food World",
+        description: "An e-commerce store for organic food products from Puducherry, with JWT authentication, a responsive design and a product catalog. Deployed on Hostinger.",
+        image: pondyfoodworld,
+        techStack: ["ReactJs", "Tailwind CSS", "MongoDB", "Express", "Node.js"],
+        link: "https://pondyfoodworld.com/",
+        date: "2025",
+        role: "Full-stack developer",
+    },
+    {
+        title: "AIC-PECF",
+        description: "The official website of the Atal Incubation Centre (AIC-PECF). I led the team that built this full-stack MERN app, with Express APIs, Redux state management, MongoDB, and role-based login.",
+        image: aicPecf,
+        techStack: ["ReactJs", "Redux", "Express", "MongoDB", "Tailwind CSS"],
+        link: "https://www.aicpecf.org/",
+        github: "private",
+        date: "Feb 2025 - Jun 2025",
+        role: "Team lead, full-stack",
     },
     {
         title: "CGPA Calculator",
@@ -47,14 +75,8 @@ export const projectsData = [
         techStack: ["HTML", "CSS", "JavaScript"],
         link: "https://vjnaveen2005.github.io/ptu_cgpa_html/",
         github: "https://github.com/VJNAVEEN2005/ptu_cgpa_html",
-    },
-    {
-        title: "AIC-PECF",
-        description: "AIC-PECF is a platform for students to learn and practice programming.",
-        image: aicPecf,
-        techStack: ["ReactJs", "Framer Motion", "Github"],
-        link: "https://www.aicpecf.org/",
-        github: "private",
+        date: "Sep 2024",
+        role: "Personal project",
     },
     {
         title: "Flutter Todo App",
@@ -62,6 +84,7 @@ export const projectsData = [
         image: notesFlutter,
         techStack: ["Flutter", "HIVE(Database)"],
         link: "https://todolist-vjn.web.app/",
+        role: "Personal project",
     },
     {
         title: "Goals-React",
@@ -69,9 +92,8 @@ export const projectsData = [
         image: goalsReact,
         techStack: ["React Native", "Expo"],
         phone: true,
-
+        role: "Personal project",
     },
-
 ]
 
 export { cgpa };

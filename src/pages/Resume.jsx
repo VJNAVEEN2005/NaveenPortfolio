@@ -10,12 +10,21 @@ const Resume = () => {
             uri: NaveenResume,
             page: 1,
             fileType: 'pdf',
-            fileName: 'Naveen PDF'
+            fileName: 'Naveen VJ Resume'
         }
     ]
 
   return (
     <div className='md:mx-24 md:my-32 mx-2 my-5'>
+        <div className='flex justify-end mb-4'>
+            <a
+                href={NaveenResume}
+                download="Naveen_VJ_Resume.pdf"
+                className='bg-[#FF7F50] hover:bg-[#ff6250] text-white font-bold rounded-xl px-4 py-2 transition-all'
+            >
+                Download CV
+            </a>
+        </div>
         <DocViewer documents={pdf} renderers={DocViewerRenderers} />
     </div>
   )

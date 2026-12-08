@@ -1,113 +1,104 @@
 export const programmingLanguages = [
     {
         name: "HTML",
-        img: "https://img.icons8.com/color/48/000000/html-5--v1.png",
-        link: "https://www.w3schools.com/Html/"
+        img: "https://img.icons8.com/color/48/000000/html-5--v1.png"
     },
     {
         name: "CSS",
-        img: "https://img.icons8.com/color/48/000000/css3.png",
-        link: "https://www.w3schools.com/Css/"
+        img: "https://img.icons8.com/color/48/000000/css3.png"
     },
     {
         name: "JS",
-        img: "https://img.icons8.com/color/48/000000/javascript--v1.png",
-        link: "https://www.w3schools.com/js/"
+        img: "https://img.icons8.com/color/48/000000/javascript--v1.png"
     },
     {
         name: "Python",
-        img: "https://img.icons8.com/color/48/000000/python.png",
-        link: "https://www.w3schools.com/python/"
+        img: "https://img.icons8.com/color/48/000000/python.png"
     },
     {
         name: "Java",
-        img: "https://img.icons8.com/color/48/000000/java-coffee-cup-logo--v1.png",
-        link: "https://www.w3schools.com/java/"
+        img: "https://img.icons8.com/color/48/000000/java-coffee-cup-logo--v1.png"
     },
     {
         name: "C",
-        img: "https://img.icons8.com/color/48/000000/c-programming.png",
-        link: "https://www.w3schools.com/C/"
+        img: "https://img.icons8.com/color/48/000000/c-programming.png"
     },
     {
         name: "C++",
-        img: "https://img.icons8.com/color/48/000000/c-plus-plus-logo.png",
-        link: "https://www.w3schools.com/cpp/"
+        img: "https://img.icons8.com/color/48/000000/c-plus-plus-logo.png"
     },
     {
         name: "SQL",
-        img: "https://img.icons8.com/color/48/000000/sql.png",
-        link: "https://www.w3schools.com/sql/"
+        img: "https://img.icons8.com/color/48/000000/sql.png"
     }
 ]
 
 export const development = [
     {
         name: "React Js",
-        img: "https://img.icons8.com/color/48/000000/react-native.png",
-        link: "https://reactjs.org/"
+        img: "https://img.icons8.com/color/48/000000/react-native.png"
     },
     {
         name: "Node Js",
-        img: "https://img.icons8.com/color/48/000000/nodejs.png",
-        link: "https://nodejs.org/en/"
+        img: "https://img.icons8.com/color/48/000000/nodejs.png"
+    },
+    {
+        name: "Express Js",
+        img: "https://img.icons8.com/color/48/000000/express-js.png"
+    },
+    {
+        name: "MongoDB",
+        img: "https://img.icons8.com/color/48/000000/mongodb.png"
+    },
+    {
+        name: "FastAPI",
+        img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
     },
     {
         name: "Tailwind",
-        img: "https://img.icons8.com/?size=100&id=x7XMNGh2vdqA&format=png&color=000000",
-        link: "https://tailwindcss.com/"
+        img: "https://img.icons8.com/?size=100&id=x7XMNGh2vdqA&format=png&color=000000"
     },
     {
         name: "React Native",
-        img: "https://img.icons8.com/color/48/000000/react-native.png",
-        link: "https://reactnative.dev/"
+        img: "https://img.icons8.com/color/48/000000/react-native.png"
     },
     {
         name: "Expo",
-        img: "https://img.icons8.com/color/48/000000/expo.png",
-        link: "https://expo.dev/"
+        img: "https://img.icons8.com/color/48/000000/expo.png"
     }
 ]
 
 export const toolsAndPlatforms = [
     {
         name: "Git",
-        img: "https://img.icons8.com/color/48/000000/git.png",
-        link: "https://git-scm.com/"
+        img: "https://img.icons8.com/color/48/000000/git.png"
     },
     {
         name: "Github",
-        img: "https://img.icons8.com/color/48/000000/github--v1.png",
-        link: "https://github.com/VJNAVEEN2005"
+        img: "https://img.icons8.com/color/48/000000/github--v1.png"
     },
     {
         name: "VS Code",
-        img: "https://img.icons8.com/color/48/000000/visual-studio-code-2019.png",
-        link: "https://code.visualstudio.com/"
+        img: "https://img.icons8.com/color/48/000000/visual-studio-code-2019.png"
     },
     {
         name: "Figma",
-        img: "https://img.icons8.com/color/48/000000/figma.png",
-        link: "https://www.figma.com/"
+        img: "https://img.icons8.com/color/48/000000/figma.png"
     },
     {
         name: "Android Studio",
-        img: "https://img.icons8.com/color/48/000000/android-studio--v3.png",
-        link: "https://developer.android.com/studio"
+        img: "https://img.icons8.com/color/48/000000/android-studio--v3.png"
     },
     {
         name: "Notion",
-        img: "https://img.icons8.com/color/48/000000/notion.png",
-        link: "https://www.notion.so/"
+        img: "https://img.icons8.com/color/48/000000/notion.png"
     },
     {
         name: "MySQL",
-        img: "https://img.icons8.com/color/48/000000/mysql-logo.png",
-        link: "https://www.mysql.com/"
+        img: "https://img.icons8.com/color/48/000000/mysql-logo.png"
     },
     {
         name: "PyCharm",
-        img: "https://img.icons8.com/color/48/000000/pycharm.png",
-        link: "https://www.jetbrains.com/pycharm/"
+        img: "https://img.icons8.com/color/48/000000/pycharm.png"
     }
 ]

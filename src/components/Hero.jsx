@@ -1,5 +1,6 @@
 import React from "react";
 import { profile } from "../assets/AboutMe/data";
+import { NaveenResume } from "../assets/Resume/data";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
@@ -30,15 +31,15 @@ const Hero = () => {
   ];
 
   return (
-    <section className=" md:min-h-screen not-md:h-[85vh] not-md:gap-8 not-md:justify-evenly md:grid md:grid-cols-2 flex flex-col-reverse place-items-center">
+    <section className=" md:min-h-screen md:pt-20 not-md:h-[85vh] not-md:gap-8 not-md:justify-evenly md:grid md:grid-cols-2 flex flex-col-reverse place-items-center">
       <div className=" md:mx-10 mx-5 flex flex-col gap-4">
         <h4 className=" font-bold md:text-xl text-lg text-[#FF7F50]">
           Welcome to my portfolio
         </h4>
         
-        <h1 className="md:text-6xl text-4xl gap-4 flex text-center  text-white font-bold">
-          <div className=" flex flex-row">Hi, I'm</div>
-          <div className=" text-[#FF7F50] flex flex-row"> Naveen VJ</div>
+        <h1 className="lg:text-6xl md:text-5xl text-4xl gap-x-4 flex flex-wrap  text-white font-bold">
+          <div className=" flex flex-row whitespace-nowrap">Hi, I'm</div>
+          <div className=" text-[#FF7F50] flex flex-row whitespace-nowrap"> Naveen VJ</div>
         </h1>
         <h3 className=" text-gray-500 not-md:text-sm font-semibold">
           Full Stack Developer & UI/UX Enthusiast
@@ -48,7 +49,7 @@ const Hero = () => {
           Passionate about creating intuitive and performant applications that
           solve real-world problems.
         </p>
-        <div className=" flex gap-5">
+        <div className=" flex flex-wrap gap-5">
           <button 
             onClick={() => navigate('/works')}
             className=" bg-[#FF7F50] md:py-3 md:px-4 not-md:text-sm px-3 py-2 text-white rounded-xl font-bold cursor-pointer transition-all hover:bg-[#ff6250]"
@@ -61,6 +62,13 @@ const Hero = () => {
           >
             Contact Me
           </button>
+          <a
+            href={NaveenResume}
+            download="Naveen_VJ_Resume.pdf"
+            className="  border border-[#FF7F50] md:py-3 md:px-4 not-md:text-sm px-3 py-2 text-white rounded-xl font-bold cursor-pointer transition-all hover:bg-[#ff7f5042]"
+          >
+            Download CV
+          </a>
         </div>
         <div className=" flex gap-3">
           {socialMedia.map((item, index) => (

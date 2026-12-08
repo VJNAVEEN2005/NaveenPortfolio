@@ -22,18 +22,18 @@ const ContactMe = () => {
   };
 
   return (
-    <section className=" h-screen flex flex-col justify-center items-center">
-      <div className=" flex flex-col mx-40 not-md:mt-10 h-full justify-evenly">
+    <section className=" min-h-screen flex flex-col justify-center items-center md:pt-24 md:pb-8">
+      <div className=" flex flex-col gap-8 mx-5 md:mx-16 xl:mx-40 not-md:mt-10 w-[calc(100%-2.5rem)] md:w-auto max-w-6xl justify-evenly">
         <div>
           <div
             id="NySkills-head"
-            className=" flex text-5xl text-white gap-2 font-bold"
+            className=" flex text-4xl xl:text-5xl text-white gap-2 font-bold"
           >
             <h2>Let's </h2>
             <h2 className=" text-[#FF7F50]">Connect</h2>
           </div>
         </div>
-        <div className=" grid md:grid-cols-2 md:gap-30 gap-24 not-md:mt-10">
+        <div className=" grid md:grid-cols-2 md:gap-12 xl:gap-30 gap-24 not-md:mt-10">
           <div>
             <form className=" flex flex-col gap-5 " ref={form} onSubmit={handleSendEmail}>
               <input
@@ -52,7 +52,7 @@ const ContactMe = () => {
               />
               <textarea
                 type="text"
-                className=" bg-[#1A1A1A] border border-[#242932] h-[30vh] w-full rounded-xl text-white text-xl p-2"
+                className=" bg-[#1A1A1A] border border-[#242932] h-[30vh] min-h-32 w-full rounded-xl text-white text-xl p-2"
                 placeholder="Your Message"
                 name="message"
                 required
