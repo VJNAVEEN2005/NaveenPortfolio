@@ -14,32 +14,32 @@ const lastUpdated = new Date(__BUILD_DATE__).toLocaleDateString("en-IN", {
 
 const Footer = () => {
   return (
-    <footer className="border-t border-[#242932] bg-[#1A1A1A] text-gray-400 px-10 py-6 flex md:flex-row flex-col gap-4 justify-between items-center text-sm">
-      <p>
-        © {new Date().getFullYear()}{" "}
-        <span className="text-white font-semibold">Naveen</span>
-        <span className="text-[#FF7F50] font-semibold"> VJ</span>
-        {" · "}Last updated {lastUpdated}
-      </p>
-      <div className="flex gap-5">
-        {socialLinks.map((item) => (
-          <a
-            key={item.title}
-            href={item.link}
-            target="_blank"
-            rel="noreferrer"
-            className="hover:text-[#FF7F50] transition-colors"
-          >
-            {item.title}
-          </a>
-        ))}
+    <footer className="relative z-10 border-t border-ink/10 bg-paper/90">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-ink-soft md:flex-row">
+        <p>
+          © {new Date().getFullYear()}{" "}
+          <span className="font-hand text-xl font-bold text-ink">
+            naveen<span className="text-terra">vj</span>
+          </span>
+          {" · "}Last updated {lastUpdated}
+        </p>
+        <div className="flex gap-5">
+          {socialLinks.map((item) => (
+            <a
+              key={item.title}
+              href={item.link}
+              target="_blank"
+              rel="noreferrer"
+              className="transition-colors hover:text-terra"
+            >
+              {item.title}
+            </a>
+          ))}
+        </div>
+        <a href="mailto:vjnaveen2005@gmail.com" className="transition-colors hover:text-terra">
+          vjnaveen2005@gmail.com
+        </a>
       </div>
-      <a
-        href="mailto:vjnaveen2005@gmail.com"
-        className="hover:text-[#FF7F50] transition-colors"
-      >
-        vjnaveen2005@gmail.com
-      </a>
     </footer>
   );
 };

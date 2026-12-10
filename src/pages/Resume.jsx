@@ -1,7 +1,7 @@
 import React from 'react'
 import DocViewer, {DocViewerRenderers} from '@cyntler/react-doc-viewer'
-import { u } from 'framer-motion/client'
 import { NaveenResume } from '../assets/Resume/data'
+import { SectionTitle } from '../components/ui/Sketch'
 
 const Resume = () => {
 
@@ -15,18 +15,21 @@ const Resume = () => {
     ]
 
   return (
-    <div className='md:mx-24 md:my-32 mx-2 my-5'>
-        <div className='flex justify-end mb-4'>
+    <section className='relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-28'>
+        <div className='flex flex-wrap items-end justify-between gap-6'>
+            <SectionTitle note='the one-page version'>Resume</SectionTitle>
             <a
                 href={NaveenResume}
                 download="Naveen_VJ_Resume.pdf"
-                className='bg-[#FF7F50] hover:bg-[#ff6250] text-white font-bold rounded-xl px-4 py-2 transition-all'
+                className='rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-terra'
             >
-                Download CV
+                Download CV ↓
             </a>
         </div>
-        <DocViewer documents={pdf} renderers={DocViewerRenderers} />
-    </div>
+        <div className='mt-10 bg-white p-2 shadow-[0_12px_30px_rgba(42,39,35,0.12)]'>
+            <DocViewer documents={pdf} renderers={DocViewerRenderers} config={{ header: { disableHeader: true } }} />
+        </div>
+    </section>
   )
 }
 

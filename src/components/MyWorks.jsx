@@ -1,87 +1,73 @@
-import { useGSAP } from "@gsap/react";
-import React, { useState, useEffect } from "react";
-import { ScrollTrigger } from "gsap/all";
-import gsap from "gsap";
+import React from "react";
 import { motion } from "framer-motion";
 import { projectsData } from "../assets/MyProject/data";
-gsap.registerPlugin(ScrollTrigger);
+import { SectionTitle, Tape, reveal } from "./ui/Sketch";
+
+const featured = projectsData.slice(0, 4);
+const archive = projectsData.slice(4);
+
+const ProjectLinks = ({ link, github }) => (
+  <div className="mt-4 flex flex-wrap gap-5 text-sm font-semibold">
+    {link ? (
+      <a href={link} target="_blank" rel="noreferrer" className="text-ink underline decoration-terra decoration-2 underline-offset-4 hover:text-terra">
+        Live project ↗
+      </a>
+    ) : (
+      <span className="text-ink-soft">Not live</span>
+    )}
+    {github === "private" && <span className="text-ink-soft">Code is private</span>}
+    {github && github !== "private" && (
+      <a href={github} target="_blank" rel="noreferrer" className="text-ink underline decoration-ocean decoration-2 underline-offset-4 hover:text-ocean">
+        GitHub ↗
+      </a>
+    )}
+  </div>
+);
+
+const ProjectCard = ({ project, index, compact }) => (
+  <motion.article {...reveal} className="group">
+    <div
+      className={`relative bg-white p-3 shadow-[0_10px_28px_rgba(42,39,35,0.12)] transition-transform duration-300 group-hover:rotate-0 ${
+        index % 2 ? "rotate-[1deg]" : "-rotate-[1deg]"
+      }`}
+    >
+      <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-2" />
+      <div className={`overflow-hidden bg-paper-2 ${compact ? "aspect-[16/10]" : "aspect-[16/9]"}`}>
+        <img
+          src={project.image}
+          alt={`${project.title} screenshot`}
+          loading="lazy"
+          className={`h-full w-full ${project.phone ? "object-contain" : "object-cover object-top"}`}
+        />
+      </div>
+    </div>
+    <div className="mt-6">
+      <p className="font-hand text-xl text-ocean">{[project.role, project.date].filter(Boolean).join(" · ")}</p>
+      <h3 className={`font-extrabold tracking-tight text-ink ${compact ? "text-xl" : "text-2xl"}`}>{project.title}</h3>
+      <p className={`mt-2 leading-relaxed text-ink-soft ${compact ? "text-sm" : ""}`}>{project.description}</p>
+      <p className="mt-3 text-sm font-medium text-terra">{project.techStack.join(" · ")}</p>
+      <ProjectLinks link={project.link} github={project.github} />
+    </div>
+  </motion.article>
+);
 
 const MyWorks = () => {
-  useGSAP(() => {
-    gsap.to("#scroll-ball-MyWorks", {
-      opacity: 0,
-      y: "-60vh",
-      x: "40vw",
-    });
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#scroll-MyWorks",
-        start: "top 60%",
-        end: "top 10%",
-        toggleActions: "restart none none none",
-        // markers: true,
-      },
-    });
-
-    timeline.to("#scroll-ball-MyWorks", {
-      delay: 0.5,
-      opacity: 1,
-      duration: 0.5,
-      y: "-30vh",
-    });
-
-    timeline.to("#scroll-ball-MyWorks", {
-      delay: 0.1,
-      backgroundColor: "#FF7F50",
-      duration: 1,
-      x: "-45vw",
-    });
-
-    timeline.to("#scroll-ball-MyWorks", {
-      delay: 0.1,
-      backgroundColor: "#FF7F50",
-      duration: 2,
-      zIndex: 0,
-      opacity: 0.5,
-      scale: 10,
-    });
-  });
-
   return (
-    <section id="scroll-MyWorks" className=" h-screen bg-[#1A1A1A] md:pt-24 md:pb-6">
-      <div className=" flex flex-col items-center justify-center h-full">
-        <div
-          id="scroll-ball-MyWorks"
-          className="absolute w-5 h-5 rounded-full border-2 border-[#FF7F50]"
-        ></div>
-        <div className="z-10 flex flex-col justify-evenly md:justify-start md:gap-6 h-full mx-10 w-[calc(100%-5rem)] max-w-7xl">
-          <div className=" flex gap-2">
-            <h1 className=" text-white text-5xl xl:text-6xl font-bold">My</h1>
-            <h1 className=" text-[#FF7F50] text-5xl xl:text-6xl font-bold">Works</h1>
-          </div>
-          <div className=" p-2 border-2 border-[#FF7F50] rounded-3xl md:flex-1 md:min-h-0">
-            <div
-              id="MyWorksDisplay"
-              className=" flex flex-col  overflow-y-scroll h-[70vh] md:h-full"
-            >
-              {projectsData.map((project, index) => {
-                return (
-                  <MyWorksDisplay
-                    title={project.title}
-                    description={project.description}
-                    image={project.image}
-                    techStack={project.techStack}
-                    link={project.link || null}
-                    github={project.github || null}
-                    phone={project.phone || false}
-                    date={project.date}
-                    role={project.role}
-                    key={index}
-                  />
-                );
-              })}
-            </div>
-          </div>
+    <section className="relative z-10 py-20 md:pt-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionTitle note="things i've built">My works</SectionTitle>
+
+        <div className="mt-14 grid gap-x-12 gap-y-16 md:grid-cols-2">
+          {featured.map((project, i) => (
+            <ProjectCard key={project.title} project={project} index={i} />
+          ))}
+        </div>
+
+        <h3 className="mt-24 font-hand text-4xl font-bold text-ink">more from the archive</h3>
+        <div className="mt-10 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {archive.map((project, i) => (
+            <ProjectCard key={project.title} project={project} index={i + 1} compact />
+          ))}
         </div>
       </div>
     </section>
@@ -89,118 +75,3 @@ const MyWorks = () => {
 };
 
 export default MyWorks;
-
-const MyWorksDisplay = ({
-  title,
-  description,
-  image,
-  techStack,
-  link,
-  github,
-  phone,
-  date,
-  role,
-  key,
-}) => {
-  const [cursorText, setCursorText] = useState(""); // Text inside the cursor
-  const [cursorPosition, setCursorPosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false); // Track hover state
-
-  useEffect(() => {
-    // Update cursor position when the mouse moves
-    const moveCursor = (e) => {
-      setCursorPosition({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener("mousemove", moveCursor);
-    return () => window.removeEventListener("mousemove", moveCursor);
-  }, []);
-
-  return (
-    <div key={key} className="grid md:grid-cols-2 md:gap-10 gap-5 md:m-10 mx-2 my-5">
-      {isHovering && (
-        <motion.div
-          className="fixed w-20 z-40 h-20 flex text-center items-center p-5 justify-center bg-[#FF7F50] text-white text-sm font-bold rounded-full pointer-events-none"
-          style={{
-            top: cursorPosition.y - 40, // Adjust position to center cursor
-            left: cursorPosition.x - 40,
-            scale: 0,
-          }}
-          animate={{ scale: 1 }}
-          transition={{ type: "spring", stiffness: 200 }}
-        >
-          {cursorText}
-        </motion.div>
-      )}
-
-      <div className=" ">
-        <motion.div
-          onMouseEnter={() => {
-            setCursorText(link ? "Project Is Live" : "Not Live");
-            setIsHovering(true);
-          }}
-          style={{ cursor: "none" }}
-          onMouseLeave={() => setIsHovering(false)}
-          onClick={() => {
-            if (link) {
-              window.open(link);
-            }
-          }}
-          className=" md:w-full md:h-72 xl:h-96 h-52 relative justify-center flex bg-[#FF7F50] overflow-hidden rounded-3xl"
-        >
-          <img
-            className={`   rounded-2xl  border-2 border-[white] -rotate-[5deg] ${phone ? " " : "absolute right-0 bottom-[10%] scale-110"}`}
-            src={image}
-            alt="Image will be Here "
-          />
-        </motion.div>
-      </div>
-      <div className=" flex flex-col justify-evenly">
-        <div>
-          <h3 className=" text-2xl xl:text-3xl text-[#FF7F50] font-bold">{title}</h3>
-          <p className=" text-gray-400 text-sm font-semibold mt-1">
-            {[role, date].filter(Boolean).join(" · ")}
-          </p>
-        </div>
-        <p className=" text-white xl:text-lg">{description}</p>
-        <div className=" md:flex md:flex-wrap gap-2 not-md:mt-2">
-          {techStack.map((item, index) => {
-            return (
-              <div
-                className=" text-white text-center bg-[#373737] border px-3 py-1 cursor-pointer rounded-3xl"
-                key={index}
-              >
-                {item}
-              </div>
-            );
-          })}
-        </div>
-        <div className=" flex gap-4 not-md:mt-4">
-          <button
-            style={{ cursor: link ? "pointer" : "default" }}
-            onClick={() => {
-              if (link) {
-                window.open(link);
-              }
-            }}
-            className=" bg-[#FF7F50] rounded-2xl text-white font-bold px-4 py-2"
-          >
-            {link ? "Live Project" : "Not Live"}
-          </button>
-          {github && (
-            <button
-              onClick={() => {
-                if (github !== "private") {
-                  window.open(github);
-                }
-              }}
-              style={{ cursor: github === "private" ? "not-allowed" : "pointer", opacity: github === "private" ? 0.6 : 1 }}
-              className={` border-2 border-[#FF7F50] text-[#FF7F50] rounded-2xl font-bold px-4 py-2 ${github !== "private" ? "hover:bg-[#FF7F50] hover:text-white transition-colors" : ""}`}
-            >
-              {github === "private" ? "Private" : "GitHub"}
-            </button>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};

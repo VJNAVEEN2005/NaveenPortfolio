@@ -1,109 +1,82 @@
 import React, { useRef } from "react";
+import { motion } from "framer-motion";
+import { Mail, MapPin } from "lucide-react";
+import { SectionTitle, Tape, reveal } from "./ui/Sketch";
 
 const ContactMe = () => {
   const form = useRef();
 
   const handleSendEmail = (e) => {
     e.preventDefault();
-    
+
     // Get form values
     const formData = new FormData(form.current);
-    const name = formData.get('user_name');
-    const email = formData.get('user_email');
-    const message = formData.get('message');
-    
+    const name = formData.get("user_name");
+    const email = formData.get("user_email");
+    const message = formData.get("message");
+
     // Construct mailto link
     const recipientEmail = "vjnaveen2005@gmail.com";
     const subject = `Portfolio Contact from ${name}`;
     const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    
+
     // Open email client
     window.location.href = `mailto:${recipientEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
+  const field =
+    "w-full border-b-2 border-ink/20 bg-transparent py-2 text-lg text-ink outline-none transition-colors placeholder:text-ink-soft/60 focus:border-terra";
+
   return (
-    <section className=" min-h-screen flex flex-col justify-center items-center md:pt-24 md:pb-8">
-      <div className=" flex flex-col gap-8 mx-5 md:mx-16 xl:mx-40 not-md:mt-10 w-[calc(100%-2.5rem)] md:w-auto max-w-6xl justify-evenly">
-        <div>
-          <div
-            id="NySkills-head"
-            className=" flex text-4xl xl:text-5xl text-white gap-2 font-bold"
+    <section className="relative z-10 py-20 md:pt-28">
+      <div className="mx-auto max-w-6xl px-6">
+        <SectionTitle note="say hi">Let's connect</SectionTitle>
+
+        <div className="mt-12 grid items-start gap-12 md:grid-cols-[1.4fr_1fr]">
+          <motion.form
+            {...reveal}
+            ref={form}
+            onSubmit={handleSendEmail}
+            className="relative flex -rotate-[0.3deg] flex-col gap-6 bg-card p-7 shadow-[0_12px_30px_rgba(42,39,35,0.10)] md:p-10"
           >
-            <h2>Let's </h2>
-            <h2 className=" text-[#FF7F50]">Connect</h2>
-          </div>
-        </div>
-        <div className=" grid md:grid-cols-2 md:gap-12 xl:gap-30 gap-24 not-md:mt-10">
-          <div>
-            <form className=" flex flex-col gap-5 " ref={form} onSubmit={handleSendEmail}>
-              <input
-                type="text"
-                className=" bg-[#1A1A1A] border border-[#242932] w-full rounded-xl text-white text-xl p-2"
-                placeholder="Your Name"
-                name="user_name"
-                required
-              />
-              <input
-                type="email"
-                className=" bg-[#1A1A1A] border border-[#242932] w-full rounded-xl text-white text-xl p-2"
-                placeholder="Your Email"
-                name="user_email"
-                required
-              />
-              <textarea
-                type="text"
-                className=" bg-[#1A1A1A] border border-[#242932] h-[30vh] min-h-32 w-full rounded-xl text-white text-xl p-2"
-                placeholder="Your Message"
-                name="message"
-                required
-              />
-              <div className=" flex gap-5">
-                <button
-                  type="submit"
-                  className=" bg-[#FF7F50] hover:bg-[#ff6250] cursor-pointer rounded-xl text-white text-lg font-bold px-3 py-2 transition-all"
-                >
-                  Send Message
-                </button>
-                <button
-                  type="reset"
-                  className=" border hover:bg-[#ff7f5094] border-[#FF7F50] cursor-pointer rounded-xl text-white text-lg font-bold px-3 py-2"
-                >
-                  Reset
-                </button>
-              </div>
-            </form>
-          </div>
-          <div className=" flex flex-col justify-evenly not-md:gap-5 not-md:mb-10">
-            <div className=" flex flex-col gap-4 border bg-[#1A1A1A] border-[#FF7F50] p-5 rounded-xl">
-              <div className=" text-2xl font-bold text-[#FF7F50]">
-                Get in Touch
-              </div>
-              <div className=" text-[#D1D2D0] font-semibold text-md">
-                I'm always open to discussing new projects, creative ideas, or
-                opportunities to be part of your visions.
-              </div>
+            <label className="flex flex-col">
+              <span className="font-hand text-2xl text-ocean">your name</span>
+              <input type="text" name="user_name" required className={field} placeholder="Your name" />
+            </label>
+            <label className="flex flex-col">
+              <span className="font-hand text-2xl text-ocean">your email</span>
+              <input type="email" name="user_email" required className={field} placeholder="yourname@example.com" />
+            </label>
+            <label className="flex flex-col">
+              <span className="font-hand text-2xl text-ocean">your message</span>
+              <textarea name="message" required rows={5} className={`${field} resize-none`} placeholder="Hi Naveen, ..." />
+            </label>
+            <div className="flex items-center gap-6">
+              <button type="submit" className="cursor-pointer rounded-full bg-ink px-6 py-3 font-semibold text-paper transition hover:bg-terra">
+                Send message
+              </button>
+              <button type="reset" className="cursor-pointer text-ink-soft underline underline-offset-4 hover:text-ink">
+                Reset
+              </button>
             </div>
-            <div className=" flex flex-col gap-3">
-              <div className=" flex gap-3 items-center">
-                <img
-                  className=" w-6"
-                  src="https://img.icons8.com/?size=100&id=86840&format=png&color=FF7F50"
-                  alt=""
-                />
-                <h4 className=" text-md text-[#d5d5d5]">
-                  vjnaveen2005@gmail.com
-                </h4>
-              </div>
-              <div className=" flex gap-3 items-center">
-                <img
-                  className=" w-6"
-                  src="https://img.icons8.com/?size=100&id=3723&format=png&color=FF7F50"
-                  alt=""
-                />
-                <h4 className=" text-md text-[#d5d5d5]">India</h4>
-              </div>
+          </motion.form>
+
+          <motion.div {...reveal} className="relative rotate-[1deg] bg-blush p-7 shadow-sm">
+            <Tape className="-top-3 left-8 -rotate-3" />
+            <h3 className="font-hand text-4xl font-bold text-terra">get in touch</h3>
+            <p className="mt-2 leading-relaxed text-ink">
+              I'm always open to discussing new projects, creative ideas, or opportunities to be part of
+              your visions.
+            </p>
+            <div className="mt-6 flex flex-col gap-3 text-ink">
+              <a href="mailto:vjnaveen2005@gmail.com" className="flex items-center gap-3 hover:text-terra">
+                <Mail size={18} className="text-terra" /> vjnaveen2005@gmail.com
+              </a>
+              <span className="flex items-center gap-3">
+                <MapPin size={18} className="text-terra" /> India
+              </span>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

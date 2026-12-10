@@ -1,34 +1,47 @@
 @import "tailwindcss";
 
+@theme {
+  --color-paper: #f4eee3;
+  --color-paper-2: #ece3d2;
+  --color-card: #fbf7ef;
+  --color-ink: #2a2723;
+  --color-ink-soft: #645d53;
+  --color-terra: #b4523a;
+  --color-ocean: #46657f;
+  --color-sage: #dde3d0;
+  --color-blush: #efdfd5;
+  --color-thread: #b0955f;
+  --font-hand: "Caveat", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  background: #121212;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  background-image: radial-gradient(rgba(42, 39, 35, 0.07) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  -webkit-font-smoothing: antialiased;
 }
 
-#MyWorksDisplay::-webkit-scrollbar {
-  width: 10px;
-  border-radius: 10px;
+::selection {
+  background: rgba(180, 82, 58, 0.22);
 }
 
-#MyWorksDisplay::-webkit-scrollbar-track {
-  background: #1a1a1a;
-  border-radius: 10px;
+/* lined notebook paper */
+.ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgba(70, 101, 127, 0.16) 31px 32px
+  );
 }
 
-#MyWorksDisplay::-webkit-scrollbar-thumb {
-  background: #ff7f50;
-  border-radius: 10px;
-}
-
-#MyWorksDisplay::-webkit-scrollbar-thumb:hover {
-  background: #ff9966; /* Lighter shade on hover */
-}
-
-@media (width >= 48rem /* 768px */) {
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-snap-type: y proximity;
-  }
-
-  section {
-    scroll-snap-align: start;
+    scroll-behavior: auto;
   }
 }
